@@ -54,16 +54,20 @@ The code is [here](https://github.com/leonkyr/stripeParlam/blob/master/app/payme
 
 ## Add payout account
 PUT /pay/account/payment-options
+```
 {
     "accountId" : "stripe-account-id",
     "token": "btok_u5dg20Gra"
 }
+```
 
 ## Delete payout account
 DELETE /pay/account/payment-options
+```
 {
     "accountId" : "stripe-account-id",
     "token": "btok_u5dg20Gra"
 }
+```
 
 # Customer
