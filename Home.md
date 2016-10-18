@@ -1,5 +1,6 @@
 The description of the API
-1. Provider registration (Stripe Account)
+# Provider
+## Provider registration (Stripe Account)
 POST /pay/account/create
 ```
 {
@@ -14,3 +15,55 @@ return stripe.accounts.create({
                 managed: true
             });
 ```
+
+## Webhook to receive information requests from Stripe
+You need to setup in the console of Stripe the publicly accessible uri to receive the web hooks for account.updated event
+POST /webhook/account/update
+Response should be HTTP OK 200, in the JSON you will find the missing fields for account updated event
+Example to learn the JSON is [here](https://github.com/leonkyr/stripeParlam/blob/master/routes/webhooks.js).
+
+All information should be uploaded to Stripe until the status is verified.
+
+## Show the list of payout options
+GET /pay/account/payment-options?accountId={accountId}&type=bank-account|debit-card|all
+Response should be enough to build the UI. It can be similar to the following
+```
+[
+      {
+        "id": "ba_18u1IUJ6m0aiknMBHFQaTWOj",
+        "object": "bank_account",
+        "account": "acct_18rsqhJ6m0aiknMB",
+        "account_holder_name": "Jane Austen",
+        "account_holder_type": "individual",
+        "bank_name": "STRIPE TEST BANK",
+        "country": "US",
+        "currency": "usd",
+        "default_for_currency": false,
+        "fingerprint": "sSZ2yLp0EZTH17cF",
+        "last4": "6789",
+        "metadata": {
+        },
+        "routing_number": "110000000",
+        "status": "new"
+      },
+      {...},
+      {...},
+]
+```
+The code is [here](https://github.com/leonkyr/stripeParlam/blob/master/app/payment-account-retriever.js)
+
+## Add payout account
+PUT /pay/account/payment-options
+{
+    "accountId" : "stripe-account-id",
+    "token": "btok_u5dg20Gra"
+}
+
+## Delete payout account
+DELETE /pay/account/payment-options
+{
+    "accountId" : "stripe-account-id",
+    "token": "btok_u5dg20Gra"
+}
+
+# Customer
