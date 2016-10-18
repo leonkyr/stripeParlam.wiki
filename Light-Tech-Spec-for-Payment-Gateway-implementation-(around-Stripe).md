@@ -60,6 +60,7 @@ PUT /pay/account/payment-options
     "token": "btok_u5dg20Gra"
 }
 ```
+Can be something similar to [this](https://github.com/leonkyr/stripeParlam/blob/master/app/payment-account-creator.js)
 
 ## Delete payout account
 DELETE /pay/account/payment-options
