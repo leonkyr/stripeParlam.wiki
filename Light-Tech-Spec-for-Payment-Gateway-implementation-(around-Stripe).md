@@ -66,7 +66,7 @@ Can be something similar to [this](https://github.com/leonkyr/stripeParlam/blob/
 DELETE /pay/account/payment-options
 ```
 {
-    "accountId" : "stripe-account-id",
+    "accountId" : "internal-account/provider-id",
     "token": "btok_u5dg20Gra"
 }
 ```
@@ -128,3 +128,12 @@ Response should be enough to build the UI. It can be similar to the following
 ]
 ```
 The similar code is [here](https://github.com/leonkyr/stripeParlam/blob/master/app/payment-account-retriever.js)
+
+## Delete a payment source for a customer
+DELETE /pay/customer/payment-options
+```
+{
+    "customerId" : "insternal-customer-id",
+    "token": "btok_u5dg20Gra"
+}
+```
