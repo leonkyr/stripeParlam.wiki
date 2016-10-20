@@ -72,3 +72,59 @@ DELETE /pay/account/payment-options
 ```
 
 # Customer
+## Create a customer
+In order to create a customer object, you need first create a token and then create a customer. A customer can have multiple cards and bank accounts as a source.
+POST /pay/customer
+The request is
+```
+{
+  token: "tok_asdasdasd",
+  email: "customer@example.com",
+  customerId: "optional customer id for repeat customer, internal customer id and not the Stripe's one"
+}
+```
+The same endpoint is used to add sources to a customer.
+Sample Stripe implementation.
+```
+stripe.customers.create({
+  description: 'Customer for madison.martin@example.com',
+  source: "tok_194t4JCCCBCgXzM8KRYYyYQK" // obtained with Stripe.js
+}, function(err, customer) {
+  // asynchronously called
+});
+
+stripe.customers.createSource(
+  "cus_9O44uc9BZeStn1",
+  {source: "tok_194t4JCCCBCgXzM8KRYYyYQK"},
+  function(err, card) {
+    // asynchronously called
+  }
+);
+```
+## Get customer's payment options
+GET /pay/customer/payment-options?customerId={customerId}&type=bank-account|debit-card|all
+Response should be enough to build the UI. It can be similar to the following
+```
+[
+      {
+        "id": "ba_18u1IUJ6m0aiknMBHFQaTWOj",
+        "object": "bank_account",
+        "account": "acct_18rsqhJ6m0aiknMB",
+        "account_holder_name": "Jane Austen",
+        "account_holder_type": "individual",
+        "bank_name": "STRIPE TEST BANK",
+        "country": "US",
+        "currency": "usd",
+        "default_for_currency": false,
+        "fingerprint": "sSZ2yLp0EZTH17cF",
+        "last4": "6789",
+        "metadata": {
+        },
+        "routing_number": "110000000",
+        "status": "new"
+      },
+      {...},
+      {...},
+]
+```
+The similar code is [here](https://github.com/leonkyr/stripeParlam/blob/master/app/payment-account-retriever.js)
